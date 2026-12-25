@@ -856,7 +856,7 @@
       <div class="toolbar-row">
         <div class="filters" role="tablist" aria-label="Filter kategori pertemuan" style="margin-bottom:0;">
           <button class="chip active" data-filter="all" type="button">Semua (12)</button>
-          <button class="chip" data-filter="ready" type="button">Tersedia (2)</button>
+          <button class="chip" data-filter="ready" type="button">Tersedia (6)</button>
           <button class="chip" data-filter="dasar" type="button">Dasar (1–5)</button>
           <button class="chip" data-filter="sensor" type="button">Sensor (6–10)</button>
           <button class="chip" data-filter="proyek" type="button">Proyek (11–12)</button>
@@ -1147,7 +1147,7 @@
       showToast._tid = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    const READY_MEETINGS = new Set([1, 2]);
+    const READY_MEETINGS = new Set([1, 2, 3, 4, 5, 6]);
     let currentFilter = "all";
 
     function renderGrid(filter = currentFilter) {
