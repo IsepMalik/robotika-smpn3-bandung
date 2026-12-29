@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jembatan Simulator: LKPD ke Tinkercad &amp; Wokwi – Robotika SMPN 3 Bandung</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-dark: #0a355c;
+      --accent: #059669;
+      --tinker: #0284c7;
+      --tinker-bg: #e0f2fe;
+      --wokwi: #7c3aed;
+      --wokwi-bg: #ede9fe;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --border: #dbe4ef;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c, #0f4c81 55%, #059669);
+      color: #fff;
+      padding: 12px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .brand-link:hover { background: rgba(255,255,255,0.25); }
+    .topbar-title { font-size: 1rem; font-weight: 800; }
+    .badge-beta {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #fbbf24;
+      color: #0f172a;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 18px auto 34px;
+      padding: 0 16px;
+      display: grid;
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 { font-size: 1.56rem; margin-bottom: 8px; line-height: 1.25; }
+    .hero p { color: var(--muted); font-size: 0.93rem; max-width: 820px; }
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .flow-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 0.84rem;
+    }
+    .flow-step:nth-child(2) { border-top-color: var(--wokwi); }
+    .flow-step:nth-child(3) { border-top-color: var(--accent); }
+    .flow-step strong { display: block; margin-bottom: 3px; font-size: 0.88rem; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .search-input {
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      min-width: 240px;
+      background: #fff;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15,76,129,0.14);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .list-col {
+      display: grid;
+      gap: 8px;
+      max-height: 760px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .m-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: grid;
+      gap: 4px;
+      transition: all 0.14s;
+    }
+    .m-item:hover { border-color: #94a3b8; }
+    .m-item.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: 0 4px 12px rgba(15,76,129,0.1);
+    }
+    .m-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .m-title { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+    .m-pins { font-size: 0.74rem; color: var(--muted); }
+    .rec-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 800;
+    }
+    .rec-tinker { background: var(--tinker-bg); color: #0369a1; }
+    .rec-wokwi { background: var(--wokwi-bg); color: #5b21b6; }
+
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .detail-head h2 { font-size: 1.28rem; line-height: 1.25; }
+    .detail-meta { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
+    .tip-box {
+      background: var(--warn-bg);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .tab-btn {
+      border: 1px solid #cbd5e1;
+      background: var(--surface-alt);
+      color: #334155;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+    }
+
+    .code-shell {
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .code-bar {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.77rem;
+      font-weight: 700;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    pre.code-view {
+      margin: 0;
+      padding: 14px;
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-height: 360px;
+      tab-size: 2;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-tinker { background: var(--tinker); color: #fff; }
+    .btn-wokwi { background: var(--wokwi); color: #fff; }
+    .btn-outline { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; }
+    .btn:hover { opacity: 0.92; }
+
+    .wiring-box {
+      margin-top: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+    }
+    .wiring-box h3 { font-size: 0.92rem; margin-bottom: 6px; color: var(--primary-dark); }
+    .wiring-list { padding-left: 18px; font-size: 0.84rem; color: #334155; display: grid; gap: 3px; }
+
+    .starter-box {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 11px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .starter-box h3 { font-size: 0.9rem; color: #0f172a; }
+    .starter-box p { font-size: 0.78rem; color: var(--muted); }
+    .starter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .starter-field { display: grid; gap: 3px; }
+    .starter-field label { font-size: 0.75rem; font-weight: 700; color: #334155; }
+    .starter-field input {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(15,23,42,0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .footer {
+      text-align: center;
+      color: #475569;
+      font-size: 0.82rem;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .flow-steps, .main-grid, .starter-grid { grid-template-columns: 1fr; }
+      .list-col { max-height: 290px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="index.html">&larr; Portal Robotika</a>
+      <div class="topbar-title">Jembatan Simulator &bull; LKPD &rarr; Tinkercad &amp; Wokwi</div>
+      <span class="badge-beta">Mode Uji Coba</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card hero">
+      <h1>Transisi Halus dari LKPD Offline ke Tinkercad Circuits &amp; Wokwi</h1>
+      <p>Halaman ini tetap berjalan <strong>100% offline</strong> untuk melihat dan menyalin padanan kode dari 12 LKPD kita. Saat Wi-Fi lab stabil, siswa cukup salin kodenya ke <strong>Tinkercad Circuits</strong> (jalur pemula Ptm 1–6) atau <strong>Wokwi</strong> (jalur menengah/IoT Ptm 7–12) sebelum upload ke 9 paket Arduino asli.</p>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <strong>1. Pahami Logika (LKPD HTML)</strong>
+          Selesaikan minimal Level 1–2 di file LKPD offline supaya konsep pin &amp; logika `if/loop` matang tanpa drama internet.
+        </div>
+        <div class="flow-step">
+          <strong>2. Uji di Simulator (Salin Kode)</strong>
+          Pilih tab <em>Arduino C++</em> atau <em>MicroPython</em>, klik <strong>Salin Kode</strong>, lalu tempel ke starter Tinkercad/Wokwi.
+        </div>
+        <div class="flow-step">
+          <strong>3. Praktik Hardware Asli</strong>
+          Setelah mulus di simulator, klik <strong>Unduh .ino</strong> dan upload via Arduino IDE ke 9 paket Arduino fisik kelompok.
+        </div>
+      </div>
+    </section>
+
+    <section class="card toolbar">
+      <div class="chips">
+        <button class="chip active" data-filter="all" type="button">Semua (12)</button>
+        <button class="chip" data-filter="tinkercad" type="button">Jalur Tinkercad (Ptm 1–6)</button>
+        <button class="chip" data-filter="wokwi" type="button">Jalur Wokwi (Ptm 7–12)</button>
+      </div>
+      <input class="search-input" id="searchBox" type="search" placeholder="Cari topik, sensor, atau pin..." />
+    </section>
+
+    <section class="main-grid">
+      <div class="list-col" id="meetingList" aria-label="Daftar 12 pertemuan"></div>
+
+      <article class="card" id="detailCard">
+        <div class="detail-head">
+          <div>
+            <span class="rec-pill rec-tinker" id="detailBadge">Rekomendasi: Tinkercad</span>
+            <h2 id="detailTitle">Memuat...</h2>
+            <div class="detail-meta" id="detailMeta"></div>
+          </div>
+          <a class="btn btn-outline" id="lkpdLink" href="lkpd/ptm-01-logika.html">Buka LKPD HTML &rarr;</a>
+        </div>
+
+        <div class="tip-box" id="detailTip"></div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-lang="lkpd" type="button">1. LKPD Python</button>
+          <button class="tab-btn" data-lang="cpp" type="button">2. Arduino C++ (Tinkercad / Wokwi)</button>
+          <button class="tab-btn" data-lang="mpy" type="button">3. MicroPython (Wokwi ESP32)</button>
+        </div>
+
+        <div class="code-shell">
+          <div class="code-bar">
+            <span id="codeFilename">main.py</span>
+            <span id="codeNote">Jembatan ramah pemula</span>
+          </div>
+          <pre class="code-view" id="codeView"></pre>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-accent" id="copyBtn" type="button">&#128203; Salin Kode Aktif</button>
+          <button class="btn btn-primary" id="dlInoBtn" type="button">&#128229; Unduh Sketch (.ino)</button>
+          <a class="btn btn-tinker" id="openTinkerBtn" href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener">Buka Tinkercad &#8599;</a>
+          <a class="btn btn-wokwi" id="openWokwiBtn" href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">Buka Wokwi &#8599;</a>
+        </div>
+
+        <div class="wiring-box">
+          <h3>Panduan Wiring Singkat (Arduino Uno)</h3>
+          <ul class="wiring-list" id="wiringList"></ul>
+        </div>
+
+        <div class="starter-box">
+          <h3>Link Starter Template Pembina (Opsional Uji Coba)</h3>
+          <p>Simpan link proyek Tinkercad/Wokwi buatanmu yang rangkaiannya sudah dirakit. Tersimpan otomatis di browser ini (<em>localStorage</em>) sehingga tombol <strong>Buka Tinkercad / Wokwi</strong> langsung menuju template kelompok!</p>
+          <div class="starter-grid">
+            <div class="starter-field">
+              <label for="customTinker">URL Starter Tinkercad</label>
+              <input id="customTinker" type="url" placeholder="https://www.tinkercad.com/things/..." />
+            </div>
+            <div class="starter-field">
+              <label for="customWokwi">URL Starter Wokwi</label>
+              <input id="customWokwi" type="url" placeholder="https://wokwi.com/projects/..." />
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:2px;">
+            <button class="btn btn-outline" id="saveLinksBtn" type="button">&#128190; Simpan Link Ptm Ini</button>
+            <button class="btn btn-outline" id="exportJsonBtn" type="button">&#128228; Salin Konfigurasi JSON</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Disusun oleh <strong>Isep A. Malik &ndash; SMP Negeri 3 Bandung</strong> &bull; Pembina Ekskul Robotika &bull; Halaman Jembatan Simulator (Uji Coba)
+  </footer>
+
+  <div class="toast" id="toast">Tersalin!</div>
+
+  <script>
+    const DATA = [
+      {
+        num: 1,
+        title: "Pengenalan Robotika & Logika Urutan",
+        file: "lkpd/ptm-01-logika.html",
+        rec: "tinkercad",
+        pins: "LED Built-in (Pin 13)",
+        tip: "Cocok dimulai di Tinkercad Circuits (Codeblocks) agar siswa melihat alur urutan perintah sebelum mengetik kode teks C++.",
+        wiring: [
+          "Tidak butuh komponen luar — gunakan LED internal (L) di papan Arduino Uno (Pin 13).",
+          "Di Wokwi ESP32, gunakan LED internal di GPIO 2."
+        ],
+        lkpd: `print("MULAI ROBOT")\ndigital_write(13, 1)\ndelay(1)\ndigital_write(13, 0)\nprint("SELESAI")`,
+        cpp: `void setup() {\n  pinMode(13, OUTPUT);\n  Serial.begin(9600);\n  Serial.println("MULAI ROBOT");\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(1000);\n}`,
+        mpy: `from machine import Pin\nimport time\n\nled = Pin(2, Pin.OUT)\nprint("MULAI ROBOT")\n\nwhile True:\n    led.on()\n    time.sleep(1)\n    led.off()\n    time.sleep(1)`
+      },
+      {
+        num: 2,
+        title: "Hello Arduino: Menyalakan 1 LED",
+        file: "lkpd/ptm-02-led.html",
+        rec: "tinkercad",
+        pins: "LED → Pin 13 + Resistor 220Ω",
+        tip: "Di Tinkercad, siswa bisa melihat bentuk asli breadboard, kaki panjang (+) anoda LED, dan warna gelang resistor 220Ω.",
+        wiring: [
+          "Pin 13 Arduino → Resistor 220Ω → Kaki panjang (+) LED.",
+          "Kaki pendek (-) LED → Pin GND Arduino."
+        ],
+        lkpd: `led_pin = 13\ndigital_write(led_pin, 1)\nprint("LED MENYALA")`,
+        cpp: `const int ledPin = 13;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n  digitalWrite(ledPin, HIGH);\n  Serial.println("LED MENYALA");\n}\n\nvoid loop() {\n  // LED tetap menyala\n}`,
+        mpy: `from machine import Pin\n\nled = Pin(15, Pin.OUT)\nled.value(1)\nprint("LED MENYALA")`
+      },
+      {
+        num: 3,
+        title: "Lampu Berkedip / Blink",
+        file: "lkpd/ptm-03-blink.html",
+        rec: "tinkercad",
+        pins: "LED → Pin 13 + Resistor 220Ω",
+        tip: "Tinkercad enak buat membandingkan blok 'forever' Scratch dengan fungsi loop() di Arduino C++.",
+        wiring: [
+          "Sama seperti Ptm 2: Pin 13 → Resistor 220Ω → (+) LED → (-) ke GND."
+        ],
+        lkpd: `led_pin = 13\nwhile True:\n    digital_write(led_pin, 1)\n    delay(1)\n    digital_write(led_pin, 0)\n    delay(1)`,
+        cpp: `const int ledPin = 13;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(ledPin, HIGH);\n  delay(1000);\n  digitalWrite(ledPin, LOW);\n  delay(1000);\n}`,
+        mpy: `from machine import Pin\nimport time\n\nled = Pin(15, Pin.OUT)\n\nwhile True:\n    led.on()\n    time.sleep(1)\n    led.off()\n    time.sleep(1)`
+      },
+      {
+        num: 4,
+        title: "Lampu Lalu Lintas Pintar",
+        file: "lkpd/ptm-04-traffic-light.html",
+        rec: "tinkercad",
+        pins: "Merah 13, Kuning 12, Hijau 11",
+        tip: "Melatih kerapian kabel jumper di breadboard virtual Tinkercad untuk 3 jalur LED sekaligus.",
+        wiring: [
+          "Pin 13 → Resistor 220Ω → LED Merah → GND.",
+          "Pin 12 → Resistor 220Ω → LED Kuning → GND.",
+          "Pin 11 → Resistor 220Ω → LED Hijau → GND."
+        ],
+        lkpd: `merah, kuning, hijau = 13, 12, 11\nwhile True:\n    digital_write(merah, 1); delay(3); digital_write(merah, 0)\n    digital_write(kuning, 1); delay(1); digital_write(kuning, 0)\n    digital_write(hijau, 1); delay(3); digital_write(hijau, 0)`,
+        cpp: `const int merah = 13;\nconst int kuning = 12;\nconst int hijau = 11;\n\nvoid setup() {\n  pinMode(merah, OUTPUT);\n  pinMode(kuning, OUTPUT);\n  pinMode(hijau, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(merah, HIGH); delay(3000); digitalWrite(merah, LOW);\n  digitalWrite(kuning, HIGH); delay(1000); digitalWrite(kuning, LOW);\n  digitalWrite(hijau, HIGH); delay(3000); digitalWrite(hijau, LOW);\n}`,
+        mpy: `from machine import Pin\nimport time\n\nmerah = Pin(15, Pin.OUT)\nkuning = Pin(2, Pin.OUT)\nhijau = Pin(4, Pin.OUT)\n\nwhile True:\n    merah.on(); time.sleep(3); merah.off()\n    kuning.on(); time.sleep(1); kuning.off()\n    hijau.on(); time.sleep(3); hijau.off()`
+      },
+      {
+        num: 5,
+        title: "Buzzer & Melodi Peringatan",
+        file: "lkpd/ptm-05-buzzer.html",
+        rec: "tinkercad",
+        pins: "Buzzer Pin 8, LED Pin 13",
+        tip: "Di Tinkercad maupun Wokwi, fungsi tone(pin, freq, durasi) langsung mengeluarkan suara lewat speaker laptop.",
+        wiring: [
+          "Pin 8 → Kaki (+) Buzzer, Kaki (-) Buzzer → GND.",
+          "Pin 13 → Resistor 220Ω → (+) LED → (-) ke GND."
+        ],
+        lkpd: `buzzer = 8\nled = 13\ntone(buzzer, 1000)\ndigital_write(led, 1)\ndelay(1)\nno_tone(buzzer)`,
+        cpp: `const int buzzer = 8;\nconst int led = 13;\n\nvoid setup() {\n  pinMode(buzzer, OUTPUT);\n  pinMode(led, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(led, HIGH);\n  tone(buzzer, 1000, 300);\n  delay(600);\n  digitalWrite(led, LOW);\n  delay(400);\n}`,
+        mpy: `from machine import Pin, PWM\nimport time\n\nbuzzer = PWM(Pin(18), freq=1000, duty=0)\nled = Pin(15, Pin.OUT)\n\nwhile True:\n    led.on()\n    buzzer.duty(512)\n    time.sleep(0.3)\n    buzzer.duty(0)\n    led.off()\n    time.sleep(0.7)`
+      },
+      {
+        num: 6,
+        title: "Tombol Tekan / Push Button",
+        file: "lkpd/ptm-06-button.html",
+        rec: "tinkercad",
+        pins: "Button Pin 2, LED Pin 13",
+        tip: "Gunakan INPUT_PULLUP agar rangkaian lebih ringkas tanpa resistor eksternal di tombol.",
+        wiring: [
+          "Pin 2 Arduino → Satu kaki Push Button.",
+          "Kaki seberang Push Button → GND (gunakan mode INPUT_PULLUP).",
+          "Pin 13 → Resistor 220Ω → LED → GND."
+        ],
+        lkpd: `btn = 2\nled = 13\nif digital_read(btn) == 1:\n    digital_write(led, 1)\nelse:\n    digital_write(led, 0)`,
+        cpp: `const int btnPin = 2;\nconst int ledPin = 13;\n\nvoid setup() {\n  pinMode(btnPin, INPUT_PULLUP);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  int ditekan = (digitalRead(btnPin) == LOW);\n  digitalWrite(ledPin, ditekan ? HIGH : LOW);\n}`,
+        mpy: `from machine import Pin\nimport time\n\nbtn = Pin(14, Pin.IN, Pin.PULL_UP)\nled = Pin(15, Pin.OUT)\n\nwhile True:\n    led.value(1 if btn.value() == 0 else 0)\n    time.sleep(0.05)`
+      },
+      {
+        num: 7,
+        title: "Lampu Otomatis / Sensor Cahaya LDR",
+        file: "lkpd/ptm-07-ldr.html",
+        rec: "wokwi",
+        pins: "LDR → A0, LED → Pin 13",
+        tip: "Mulai Ptm 7, Wokwi sangat nyaman untuk simulasi sensor dan Serial Monitor cepat sambil transisi ke kode teks penuh.",
+        wiring: [
+          "Modul/Pembagi tegangan LDR: VCC → 5V, GND → GND, OUT/Tengah → Pin A0.",
+          "Pin 13 → Resistor 220Ω → LED → GND."
+        ],
+        lkpd: `cahaya = analog_read("A0")\nif cahaya < 400:\n    digital_write(13, 1)\nelse:\n    digital_write(13, 0)`,
+        cpp: `const int ldrPin = A0;\nconst int ledPin = 13;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int cahaya = analogRead(ldrPin);\n  Serial.println(cahaya);\n  digitalWrite(ledPin, cahaya < 400 ? HIGH : LOW);\n  delay(200);\n}`,
+        mpy: `from machine import Pin, ADC\nimport time\n\nldr = ADC(Pin(34))\nldr.atten(ADC.ATTN_11DB)\nled = Pin(15, Pin.OUT)\n\nwhile True:\n    cahaya = ldr.read() # 0-4095\n    print("Cahaya:", cahaya)\n    led.value(1 if cahaya < 1500 else 0)\n    time.sleep(0.2)`
+      },
+      {
+        num: 8,
+        title: "Potensiometer & Pengatur Dimmer",
+        file: "lkpd/ptm-08-potensiometer.html",
+        rec: "wokwi",
+        pins: "Pot → A0, LED → PWM ~9",
+        tip: "Di Wokwi, slider potensiometer responsif banget buat menguji fungsi map(nilai, 0, 1023, 0, 255) ke pin PWM ~9.",
+        wiring: [
+          "Potensiometer: kaki kiri → 5V, kaki tengah → A0, kaki kanan → GND.",
+          "Pin PWM ~9 → Resistor 220Ω → LED → GND."
+        ],
+        lkpd: `pot = analog_read("A0")\nbright = int(pot / 4)\npwm_write(9, bright)`,
+        cpp: `const int potPin = A0;\nconst int ledPin = 9;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int pot = analogRead(potPin);\n  int terang = map(pot, 0, 1023, 0, 255);\n  analogWrite(ledPin, terang);\n  Serial.println(terang);\n  delay(50);\n}`,
+        mpy: `from machine import Pin, ADC, PWM\nimport time\n\npot = ADC(Pin(34))\npot.atten(ADC.ATTN_11DB)\nled = PWM(Pin(15), freq=1000)\n\nwhile True:\n    nilai = pot.read() // 4  # 0-1023\n    led.duty(nilai)\n    time.sleep(0.05)`
+      },
+      {
+        num: 9,
+        title: "Sensor Jarak Ultrasonik (HC-SR04)",
+        file: "lkpd/ptm-09-ultrasonik.html",
+        rec: "wokwi",
+        pins: "TRIG 9, ECHO 10, LED 13",
+        tip: "Wokwi punya antarmuka slider jarak HC-SR04 yang enteng dan bisa digabung cepat dengan LCD/buzzer.",
+        wiring: [
+          "HC-SR04: VCC → 5V, GND → GND, TRIG → Pin 9, ECHO → Pin 10.",
+          "LED alarm merah: Pin 13 → Resistor 220Ω → (+) LED → GND."
+        ],
+        lkpd: `jarak = read_distance(9, 10)\nif jarak < 30:\n    digital_write(13, 1)\nelse:\n    digital_write(13, 0)`,
+        cpp: `const int trigPin = 9;\nconst int echoPin = 10;\nconst int ledPin = 13;\n\nvoid setup() {\n  pinMode(trigPin, OUTPUT);\n  pinMode(echoPin, INPUT);\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  digitalWrite(trigPin, LOW); delayMicroseconds(2);\n  digitalWrite(trigPin, HIGH); delayMicroseconds(10);\n  digitalWrite(trigPin, LOW);\n  long durasi = pulseIn(echoPin, HIGH);\n  int jarak = durasi * 0.034 / 2;\n  Serial.println(jarak);\n  digitalWrite(ledPin, jarak < 30 ? HIGH : LOW);\n  delay(200);\n}`,
+        mpy: `from machine import Pin, time_pulse_us\nimport time\n\ntrig = Pin(5, Pin.OUT)\necho = Pin(18, Pin.IN)\nled = Pin(15, Pin.OUT)\n\ndef baca_jarak():\n    trig.off(); time.sleep_us(2)\n    trig.on(); time.sleep_us(10)\n    trig.off()\n    t = time_pulse_us(echo, 1, 30000)\n    return (t * 0.034) / 2 if t > 0 else 999\n\nwhile True:\n    d = baca_jarak()\n    print("Jarak:", round(d, 1), "cm")\n    led.value(1 if d < 30 else 0)\n    time.sleep(0.2)`
+      },
+      {
+        num: 10,
+        title: "Motor Servo & Palang Otomatis",
+        file: "lkpd/ptm-10-servo.html",
+        rec: "wokwi",
+        pins: "Servo SG90 → ~9, LED → 13",
+        tip: "Wokwi memakai library Servo standar Arduino yang sama persis dengan Arduino IDE. Untuk ESP32 bisa pakai ESP32Servo atau PWM 50Hz.",
+        wiring: [
+          "Servo SG90: Oranye (sinyal) → ~9, Merah → 5V, Cokelat → GND.",
+          "LED Hijau: Pin 13 → Resistor 220Ω → (+) LED → GND."
+        ],
+        lkpd: `servo_pin = 9\nled_pin = 13\nservo_write(servo_pin, 90)\ndigital_write(led_pin, 1)\nprint("PALANG TERBUKA")`,
+        cpp: `#include <Servo.h>\nServo palang;\nconst int ledPin = 13;\n\nvoid setup() {\n  palang.attach(9);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  palang.write(90);\n  digitalWrite(ledPin, HIGH);\n  delay(2000);\n  palang.write(0);\n  digitalWrite(ledPin, LOW);\n  delay(2000);\n}`,
+        mpy: `from machine import Pin, PWM\nimport time\n\nservo = PWM(Pin(13), freq=50)\nled = Pin(15, Pin.OUT)\n\ndef set_sudut(deg):\n    duty = int(26 + (deg / 180) * 102)\n    servo.duty(duty)\n\nwhile True:\n    set_sudut(90); led.on(); time.sleep(2)\n    set_sudut(0); led.off(); time.sleep(2)`
+      },
+      {
+        num: 11,
+        title: "Perancangan Proyek Akhir Kelompok",
+        file: "lkpd/ptm-11-proyek-akhir.html",
+        rec: "wokwi",
+        pins: "Gabungan: HC-SR04 + Servo + Buzzer + LED",
+        tip: "Wokwi jauh lebih cepat untuk rangkaian gabungan banyak komponen dan multi-file dibanding Tinkercad.",
+        wiring: [
+          "HC-SR04: TRIG → 6, ECHO → 7 (atau 10/11 agar tidak bentrok dengan Servo ~9).",
+          "Servo SG90 → ~9, Buzzer → 8, LED Hijau → 13, LED Merah → 12."
+        ],
+        lkpd: `if jarak < 25:\n    servo_write(9, 90)\n    digital_write(13, 1)\n    digital_write(12, 0)\n    tone(8, 1200)\nelse:\n    servo_write(9, 0)\n    digital_write(13, 0)\n    digital_write(12, 1)`,
+        cpp: `#include <Servo.h>\nServo palang;\nconst int trigPin = 6, echoPin = 7;\nconst int buzzer = 8, ledHijau = 13, ledMerah = 12;\n\nvoid setup() {\n  palang.attach(9);\n  pinMode(trigPin, OUTPUT);\n  pinMode(echoPin, INPUT);\n  pinMode(buzzer, OUTPUT);\n  pinMode(ledHijau, OUTPUT);\n  pinMode(ledMerah, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(trigPin, LOW); delayMicroseconds(2);\n  digitalWrite(trigPin, HIGH); delayMicroseconds(10);\n  digitalWrite(trigPin, LOW);\n  int jarak = pulseIn(echoPin, HIGH) * 0.034 / 2;\n\n  if (jarak > 0 && jarak < 25) {\n    palang.write(90);\n    digitalWrite(ledHijau, HIGH);\n    digitalWrite(ledMerah, LOW);\n    tone(buzzer, 1200, 120);\n  } else {\n    palang.write(0);\n    digitalWrite(ledHijau, LOW);\n    digitalWrite(ledMerah, HIGH);\n  }\n  delay(200);\n}`,
+        mpy: `from machine import Pin, PWM, time_pulse_us\nimport time\n\ntrig, echo = Pin(5, Pin.OUT), Pin(18, Pin.IN)\nservo = PWM(Pin(13), freq=50)\nled_g, led_r = Pin(15, Pin.OUT), Pin(2, Pin.OUT)\n\ndef set_sudut(deg):\n    servo.duty(int(26 + (deg / 180) * 102))\n\nwhile True:\n    trig.off(); time.sleep_us(2)\n    trig.on(); time.sleep_us(10); trig.off()\n    t = time_pulse_us(echo, 1, 30000)\n    d = (t * 0.034) / 2 if t > 0 else 999\n    if d < 25:\n        set_sudut(90); led_g.on(); led_r.off()\n    else:\n        set_sudut(0); led_g.off(); led_r.on()\n    time.sleep(0.2)`
+      },
+      {
+        num: 12,
+        title: "Showcase & Mini Demo Robotika",
+        file: "lkpd/ptm-12-showcase.html",
+        rec: "wokwi",
+        pins: "Self-Test: LED 13, Buzzer 8, Servo ~9",
+        tip: "Gunakan skrip self-test ini sebelum presentasi 3 menit di depan Pembina untuk memastikan semua kabel & aktuator sehat.",
+        wiring: [
+          "Jalankan self-test di awal showcase: cek LED hijau (13), bunyi buzzer (8), dan gerak palang servo (~9)."
+        ],
+        lkpd: `def tampil_showcase():\n    digital_write(13, 1)\n    tone(8, 1320)\n    servo_write(9, 90)\n    print("LIVE DEMO SMPN 3 BANDUNG!")\n\ntampil_showcase()`,
+        cpp: `#include <Servo.h>\nServo palang;\n\nvoid tampilShowcase() {\n  digitalWrite(13, HIGH);\n  tone(8, 1320, 200);\n  palang.write(90);\n  Serial.println("LIVE DEMO SMPN 3 BANDUNG!");\n  delay(1500);\n  palang.write(0);\n  digitalWrite(13, LOW);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n  pinMode(8, OUTPUT);\n  palang.attach(9);\n  tampilShowcase();\n}\n\nvoid loop() {}`,
+        mpy: `from machine import Pin, PWM\nimport time\n\nled = Pin(15, Pin.OUT)\nbuzz = PWM(Pin(18), freq=1320, duty=0)\nservo = PWM(Pin(13), freq=50)\n\ndef tampil_showcase():\n    led.on()\n    buzz.duty(512); time.sleep(0.2); buzz.duty(0)\n    servo.duty(int(26 + (90 / 180) * 102))\n    print("LIVE DEMO SMPN 3 BANDUNG!")\n    time.sleep(1.5)\n    servo.duty(26); led.off()\n\ntampil_showcase()`
+      }
+    ];
+
+    const STORE_KEY = "robotika_smpn3_starter_links_v1";
+    const loadLinks = () => {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); }
+      catch { return {}; }
+    };
+    const savedLinks = loadLinks();
+
+    let state = { filter: "all", q: "", selected: 1, lang: "lkpd" };
+    const el = id => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = el("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function filteredItems() {
+      return DATA.filter(item => {
+        const matchF = state.filter === "all" || item.rec === state.filter;
+        const text = `${item.num} ${item.title} ${item.pins}`.toLowerCase();
+        const matchQ = !state.q || text.includes(state.q.toLowerCase());
+        return matchF && matchQ;
+      });
+    }
+
+    function renderList() {
+      const list = el("meetingList");
+      const items = filteredItems();
+      list.innerHTML = "";
+      if (!items.length) {
+        list.innerHTML = `<div class="card" style="font-size:0.85rem;color:#475569;">Tidak ada pertemuan yang cocok.</div>`;
+        return;
+      }
+      items.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "m-item" + (item.num === state.selected ? " active" : "");
+        btn.innerHTML = `
+          <div class="m-top">
+            <span>Pertemuan ${item.num}</span>
+            <span class="rec-pill ${item.rec === "tinkercad" ? "rec-tinker" : "rec-wokwi"}">
+              ${item.rec === "tinkercad" ? "Tinkercad" : "Wokwi"}
+            </span>
+          </div>
+          <div class="m-title">${item.title}</div>
+          <div class="m-pins">${item.pins}</div>
+        `;
+        btn.addEventListener("click", () => {
+          state.selected = item.num;
+          renderList();
+          renderDetail();
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function renderDetail() {
+      const item = DATA.find(d => d.num === state.selected) || DATA[0];
+      const badge = el("detailBadge");
+      badge.className = "rec-pill " + (item.rec === "tinkercad" ? "rec-tinker" : "rec-wokwi");
+      badge.textContent = item.rec === "tinkercad" ? "Rekomendasi: Tinkercad Circuits" : "Rekomendasi: Wokwi";
+      el("detailTitle").textContent = `Ptm ${item.num}: ${item.title}`;
+      el("detailMeta").textContent = `Pin utama: ${item.pins}`;
+      el("lkpdLink").href = item.file;
+      el("detailTip").innerHTML = `<strong>Tips Transisi:</strong> ${item.tip}`;
+
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === state.lang));
+      if (state.lang === "lkpd") {
+        el("codeFilename").textContent = `ptm_${String(item.num).padStart(2, "0")}_lkpd.py`;
+        el("codeNote").textContent = "Sintaks jembatan di LKPD HTML offline";
+        el("codeView").textContent = item.lkpd;
+      } else if (state.lang === "cpp") {
+        el("codeFilename").textContent = `ptm_${String(item.num).padStart(2, "0")}_arduino.ino`;
+        el("codeNote").textContent = "Siap tempel ke Tinkercad, Wokwi Uno, atau Arduino IDE";
+        el("codeView").textContent = item.cpp;
+      } else {
+        el("codeFilename").textContent = `main.py`;
+        el("codeNote").textContent = "Siap tempel ke Wokwi ESP32 (MicroPython)";
+        el("codeView").textContent = item.mpy;
+      }
+
+      const wl = el("wiringList");
+      wl.innerHTML = item.wiring.map(w => `<li>${w}</li>`).join("");
+
+      const custom = savedLinks[item.num] || {};
+      el("customTinker").value = custom.tinkercad || "";
+      el("customWokwi").value = custom.wokwi || "";
+      el("openTinkerBtn").href = custom.tinkercad || "https://www.tinkercad.com/circuits";
+      el("openWokwiBtn").href = custom.wokwi || (state.lang === "mpy" ? "https://wokwi.com/projects/new/micropython-esp32" : "https://wokwi.com/projects/new/arduino-uno");
+    }
+
+    document.querySelectorAll(".chip").forEach(ch => {
+      ch.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        ch.classList.add("active");
+        state.filter = ch.dataset.filter;
+        const items = filteredItems();
+        if (items.length && !items.some(i => i.num === state.selected)) state.selected = items[0].num;
+        renderList();
+        renderDetail();
+      });
+    });
+
+    el("searchBox").addEventListener("input", e => {
+      state.q = e.target.value.trim();
+      const items = filteredItems();
+      if (items.length && !items.some(i => i.num === state.selected)) state.selected = items[0].num;
+      renderList();
+      renderDetail();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        state.lang = b.dataset.lang;
+        renderDetail();
+      });
+    });
+
+    el("copyBtn").addEventListener("click", async () => {
+      const code = el("codeView").textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast("Kode berhasil disalin!");
+      } catch {
+        prompt("Salin kode ini:", code);
+      }
+    });
+
+    el("dlInoBtn").addEventListener("click", () => {
+      const item = DATA.find(d => d.num === state.selected) || DATA[0];
+      const blob = new Blob([item.cpp], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ptm_${String(item.num).padStart(2, "0")}_arduino.ino`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("File .ino diunduh!");
+    });
+
+    el("saveLinksBtn").addEventListener("click", () => {
+      const tk = el("customTinker").value.trim();
+      const wk = el("customWokwi").value.trim();
+      savedLinks[state.selected] = { tinkercad: tk, wokwi: wk };
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(savedLinks));
+        renderDetail();
+        showToast("Link starter tersimpan!");
+      } catch {
+        showToast("Gagal menyimpan ke localStorage.");
+      }
+    });
+
+    el("exportJsonBtn").addEventListener("click", async () => {
+      const json = JSON.stringify(savedLinks, null, 2);
+      try {
+        await navigator.clipboard.writeText(json);
+        showToast("Konfigurasi JSON disalin!");
+      } catch {
+        prompt("Salin JSON:", json);
+      }
+    });
+
+    renderList();
+    renderDetail();
+  </script>
+</body>
+</html>
