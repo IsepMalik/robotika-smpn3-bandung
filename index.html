@@ -843,13 +843,13 @@
             </svg>
             Unduh Silabus (PDF / HTML / CSV)
           </button>
-          <a href="#lkpd" class="btn btn-outline">Jelajahi 15 Pertemuan</a>
+          <a href="#lkpd" class="btn btn-outline">Jelajahi 16 Pertemuan</a>
           <a href="jembatan-simulator.html" class="btn btn-outline">Jembatan Tinkercad &amp; Wokwi</a>
         </div>
         <div class="hero-stats" aria-label="Ringkasan program">
           <div class="hero-stat"><strong>40 Siswa</strong><span>Anggota aktif</span></div>
           <div class="hero-stat"><strong>9 Kelompok</strong><span>5×4 &amp; 4×5 siswa</span></div>
-          <div class="hero-stat"><strong>15 Pertemuan</strong><span>12 inti + 3 pengayaan</span></div>
+          <div class="hero-stat"><strong>16 Pertemuan</strong><span>12 inti + 4 pengayaan</span></div>
           <div class="hero-stat"><strong>3 Level</strong><span>+ Piagam otomatis</span></div>
         </div>
       </div>
@@ -887,7 +887,7 @@
 
     <section class="announce" id="announceBox" aria-label="Pengumuman ekskul">
       <div>
-        <strong>Pengumuman Ekskul:</strong> LKPD <strong>Pertemuan 1–12</strong> (Inti) serta <strong>Pengayaan Pertemuan 13–14</strong> (LCD I2C 16×2 &amp; DHT11 Kipas Otomatis) sudah aktif dan siap digunakan. Pastikan kelompok menyiapkan 1 perangkat untuk simulasi HTML sebelum merakit pada 9 paket Arduino asli!
+        <strong>Pengumuman Ekskul:</strong> LKPD <strong>Pertemuan 1–12</strong> (Inti) serta <strong>Pengayaan Pertemuan 13–16</strong> (LCD I2C 16×2 &amp; DHT11 Kipas Otomatis) sudah aktif dan siap digunakan. Pastikan kelompok menyiapkan 1 perangkat untuk simulasi HTML sebelum merakit pada 9 paket Arduino asli!
       </div>
       <button class="btn btn-outline btn-sm" type="button" onclick="document.getElementById('announceBox').style.display='none'">Tutup</button>
     </section>
@@ -926,7 +926,7 @@
     <section id="lkpd">
       <div class="section-head">
         <div>
-          <h2>Daftar 14 LKPD Interaktif (12 Inti + 2 Pengayaan)</h2>
+          <h2>Daftar 16 LKPD Interaktif (12 Inti + 4 Pengayaan)</h2>
           <p>Setiap file LKPD dirancang mandiri (offline-ready) di folder <code>lkpd/</code> dan siap dipakai di GitHub Pages.</p>
         </div>
         <button class="btn btn-outline btn-sm" id="btnDownloadCsvQuick" type="button">Unduh Silabus CSV</button>
@@ -934,12 +934,12 @@
 
       <div class="toolbar-row">
         <div class="filters" role="tablist" aria-label="Filter kategori pertemuan" style="margin-bottom:0;">
-          <button class="chip active" data-filter="all" type="button">Semua (15)</button>
-          <button class="chip" data-filter="ready" type="button">Tersedia (15)</button>
+          <button class="chip active" data-filter="all" type="button">Semua (16)</button>
+          <button class="chip" data-filter="ready" type="button">Tersedia (16)</button>
           <button class="chip" data-filter="dasar" type="button">Dasar (1–5)</button>
           <button class="chip" data-filter="sensor" type="button">Sensor (6–10)</button>
           <button class="chip" data-filter="proyek" type="button">Proyek (11–12)</button>
-          <button class="chip" data-filter="pengayaan" type="button">Pengayaan (13–15)</button>
+          <button class="chip" data-filter="pengayaan" type="button">Pengayaan (13–16)</button>
         </div>
         <div class="search-box">
           <span class="search-icon" aria-hidden="true">&#128269;</span>
@@ -1253,6 +1253,20 @@
           ["Raka", "Betul! Lampu hanya menyala saat ada gerakan dan ruangan sedang gelap, lalu otomatis mati kalau koridor sepi."],
           ["Nisa", "Tuntaskan fungsi logika dan debug kodenya sampai level Gold, lalu uji langsung di Arduino asli. Semangat, inovator ramah lingkungan!"]
         ]
+      },
+      {
+        num: 16, file: "lkpd/ptm-16-soil-moisture.html", cat: "pengayaan", catLabel: "Pengayaan",
+        title: "Sensor Kelembapan Tanah & Pompa Mini: Penyiram Otomatis",
+        circuit: "Soil Moisture + Relay Pompa + LED + Buzzer",
+        beg: "Konversi ADC ke % & kontrol pompa otomatis",
+        int: "Debug 5 bug sensor tanah & rumus persen",
+        exp: "Fungsi siram_otomatis() + cooldown anti-banjir",
+        script: [
+          ["Raka", "Halo, anak-anak Ekskul Robotika SMP Negeri 3 Bandung! Keren banget kalian sudah sampai pengayaan pertemuan keenam belas!"],
+          ["Nisa", "Mantap! Hari ini kita bakal bikin penyiram tanaman sekolah otomatis pakai sensor kelembapan tanah dan pompa mini!"],
+          ["Raka", "Betul! Kita ubah nilai sensor analog menjadi persen kelembapan, lalu pompa hanya menyala saat tanah benar-benar kering biar hemat air."],
+          ["Nisa", "Tuntaskan fungsi logika dan fitur anti banjirnya sampai level Gold. Semangat terus, inovator peduli lingkungan!"]
+        ]
       }
     ];
 
@@ -1269,7 +1283,7 @@
       showToast._tid = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    const READY_MEETINGS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+    const READY_MEETINGS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
     let currentFilter = "all";
 
     function renderGrid(filter = currentFilter) {
