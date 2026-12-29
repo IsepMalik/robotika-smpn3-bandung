@@ -396,13 +396,13 @@
       <div class="chips">
         <button class="chip active" data-filter="all" type="button">Semua (12)</button>
         <button class="chip" data-filter="tinkercad" type="button">Jalur Tinkercad (Ptm 1–6)</button>
-        <button class="chip" data-filter="wokwi" type="button">Jalur Wokwi (Ptm 7–12)</button>
+        <button class="chip" data-filter="wokwi" type="button">Jalur Wokwi (Ptm 7–16)</button>
       </div>
       <input class="search-input" id="searchBox" type="search" placeholder="Cari topik, sensor, atau pin..." />
     </section>
 
     <section class="main-grid">
-      <div class="list-col" id="meetingList" aria-label="Daftar 12 pertemuan"></div>
+      <div class="list-col" id="meetingList" aria-label="Daftar 16 pertemuan"></div>
 
       <article class="card" id="detailCard">
         <div class="detail-head">
@@ -651,6 +651,66 @@
         lkpd: `def tampil_showcase():\n    digital_write(13, 1)\n    tone(8, 1320)\n    servo_write(9, 90)\n    print("LIVE DEMO SMPN 3 BANDUNG!")\n\ntampil_showcase()`,
         cpp: `#include <Servo.h>\nServo palang;\n\nvoid tampilShowcase() {\n  digitalWrite(13, HIGH);\n  tone(8, 1320, 200);\n  palang.write(90);\n  Serial.println("LIVE DEMO SMPN 3 BANDUNG!");\n  delay(1500);\n  palang.write(0);\n  digitalWrite(13, LOW);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n  pinMode(8, OUTPUT);\n  palang.attach(9);\n  tampilShowcase();\n}\n\nvoid loop() {}`,
         mpy: `from machine import Pin, PWM\nimport time\n\nled = Pin(15, Pin.OUT)\nbuzz = PWM(Pin(18), freq=1320, duty=0)\nservo = PWM(Pin(13), freq=50)\n\ndef tampil_showcase():\n    led.on()\n    buzz.duty(512); time.sleep(0.2); buzz.duty(0)\n    servo.duty(int(26 + (90 / 180) * 102))\n    print("LIVE DEMO SMPN 3 BANDUNG!")\n    time.sleep(1.5)\n    servo.duty(26); led.off()\n\ntampil_showcase()`
+      },
+      {
+        num: 13,
+        title: "Layar LCD I2C 16×2: Papan Info Pintar",
+        file: "lkpd/ptm-13-lcd-i2c.html",
+        rec: "wokwi",
+        pins: "LCD I2C: SDA→A4, SCL→A5 | LED 13 | Buzzer 8",
+        tip: "Alamat I2C bawaan di Wokwi/Arduino umumnya 0x27. Kalau layar menyala tapi kosong, coba putar trimpot kontras di belakang modul atau ganti ke 0x3F.",
+        wiring: [
+          "LCD I2C: VCC → 5V, GND → GND, SDA → Pin A4, SCL → Pin A5.",
+          "Tambahan indikator: LED peringatan ke Pin 13 (resistor 220Ω) dan Buzzer ke Pin 8."
+        ],
+        lkpd: `lcd_clear()\nlcd_print(0, 0, "EKSKUL ROBOTIKA")\nlcd_print(0, 1, "SMPN 3 BANDUNG")\ndelay(2)\nlcd_clear()\nlcd_print(0, 0, "PAPAN INFO I2C")\nlcd_print(0, 1, "4 KABEL SAJA!")`,
+        cpp: `#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  lcd.clear();\n  lcd.setCursor(0, 0);\n  lcd.print("EKSKUL ROBOTIKA");\n  lcd.setCursor(0, 1);\n  lcd.print("SMPN 3 BANDUNG");\n  delay(2000);\n\n  lcd.clear();\n  lcd.setCursor(0, 0);\n  lcd.print("PAPAN INFO I2C");\n  lcd.setCursor(0, 1);\n  lcd.print("4 KABEL SAJA!");\n  delay(2000);\n}`,
+        mpy: `from machine import Pin, SoftI2C\nimport time\n# Catatan: di Wokwi ESP32 gunakan library lcd_api & i2c_lcd\ni2c = SoftI2C(scl=Pin(22), sda=Pin(21), freq=400000)\nprint("Perangkat I2C terdeteksi:", [hex(d) for d in i2c.scan()])\nprint("Halaman 1: EKSKUL ROBOTIKA / SMPN 3 BANDUNG")\ntime.sleep(2)\nprint("Halaman 2: PAPAN INFO I2C / 4 KABEL SAJA!")`
+      },
+      {
+        num: 14,
+        title: "Sensor Suhu & Kelembapan DHT11 + Kipas Otomatis",
+        file: "lkpd/ptm-14-dht11.html",
+        rec: "wokwi",
+        pins: "DHT11: D2 | Kipas PWM: ~9 | LED 13 & 12 | Buzzer 8",
+        tip: "Di Wokwi gunakan library DHT sensor library by Adafruit. Untuk motor kipas DC besar di dunia nyata, wajib pakai driver transistor/relay (jangan langsung dari pin Arduino).",
+        wiring: [
+          "DHT11: VCC → 5V, GND → GND, DATA → Pin 2.",
+          "Kipas mini/indikator PWM → Pin ~9, LED Merah → Pin 13, LED Hijau → Pin 12, Buzzer → Pin 8."
+        ],
+        lkpd: `def kendali_ruang(suhu, lembap):\n    if suhu >= 32 or lembap >= 80:\n        pwm_write(9, 255)\n        digital_write(13, 1)\n        digital_write(12, 0)\n        tone(8, 1200)\n    elif suhu >= 28:\n        pwm_write(9, 150)\n        digital_write(13, 0)\n        digital_write(12, 1)\n    else:\n        pwm_write(9, 0)\n        digital_write(13, 0)\n        digital_write(12, 1)\n\nsuhu = read_temp(2)\nlembap = read_humidity(2)\nkendali_ruang(suhu, lembap)`,
+        cpp: `#include "DHT.h"\n#define DHTPIN 2\n#define DHTTYPE DHT11\nDHT dht(DHTPIN, DHTTYPE);\n\nvoid setup() {\n  Serial.begin(9600);\n  dht.begin();\n  pinMode(9, OUTPUT);\n  pinMode(13, OUTPUT);\n  pinMode(12, OUTPUT);\n  pinMode(8, OUTPUT);\n}\n\nvoid loop() {\n  float suhu = dht.readTemperature();\n  float lembap = dht.readHumidity();\n  if (isnan(suhu) || isnan(lembap)) return;\n\n  Serial.print("Suhu: "); Serial.print(suhu);\n  Serial.print("C | Lembap: "); Serial.print(lembap); Serial.println("%");\n\n  if (suhu >= 32 || lembap >= 80) {\n    analogWrite(9, 255);\n    digitalWrite(13, HIGH); digitalWrite(12, LOW);\n    tone(8, 1200, 150);\n  } else if (suhu >= 28) {\n    analogWrite(9, 150);\n    digitalWrite(13, LOW); digitalWrite(12, HIGH);\n  } else {\n    analogWrite(9, 0);\n    digitalWrite(13, LOW); digitalWrite(12, HIGH);\n  }\n  delay(1000);\n}`,
+        mpy: `from machine import Pin, PWM\nimport dht, time\n\nsensor = dht.DHT11(Pin(4))\nfan = PWM(Pin(13), freq=1000)\nled_r = Pin(15, Pin.OUT)\nled_g = Pin(2, Pin.OUT)\n\nwhile True:\n    sensor.measure()\n    suhu, lembap = sensor.temperature(), sensor.humidity()\n    print(f"Suhu: {suhu}C | Lembap: {lembap}%")\n    if suhu >= 32 or lembap >= 80:\n        fan.duty(1023); led_r.on(); led_g.off()\n    elif suhu >= 28:\n        fan.duty(600); led_r.off(); led_g.on()\n    else:\n        fan.duty(0); led_r.off(); led_g.on()\n    time.sleep(1)`
+      },
+      {
+        num: 15,
+        title: "Sensor Gerak PIR (HC-SR501) & LDR: Lampu Koridor Otomatis",
+        file: "lkpd/ptm-15-pir.html",
+        rec: "wokwi",
+        pins: "PIR: D2 | LDR: A0 | Lampu: D13 | Standby: D12 | Buzzer: D8",
+        tip: "Di Wokwi, klik sensor PIR lalu tekan tombol 'Simulate motion' untuk menguji status HIGH (1) dan atur slider lux pada modul LDR.",
+        wiring: [
+          "PIR HC-SR501: VCC → 5V, GND → GND, OUT → Pin 2.",
+          "LDR → Pin A0 (resistor 10kΩ), Lampu Koridor (LED) → Pin 13, LED Standby → Pin 12, Buzzer → Pin 8."
+        ],
+        lkpd: `def kendali_koridor(gerak, cahaya):\n    if gerak == 1 and cahaya < 400:\n        print("Malam + Gerak: Lampu ON")\n        digital_write(13, 1)\n        digital_write(12, 0)\n        tone(8, 880)\n    elif gerak == 1 and cahaya >= 400:\n        print("Siang + Gerak: Hemat Energi")\n        digital_write(13, 0)\n        digital_write(12, 1)\n    else:\n        print("Sepi: Standby")\n        digital_write(13, 0)\n        digital_write(12, 1)\n\ngerak = read_pir(2)\ncahaya = read_ldr(0)\nkendali_koridor(gerak, cahaya)`,
+        cpp: `const int PIR_PIN = 2;\nconst int LDR_PIN = A0;\nconst int LAMP_PIN = 13;\nconst int STANDBY_PIN = 12;\nconst int BUZZER_PIN = 8;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(PIR_PIN, INPUT);\n  pinMode(LAMP_PIN, OUTPUT);\n  pinMode(STANDBY_PIN, OUTPUT);\n  pinMode(BUZZER_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int gerak = digitalRead(PIR_PIN);\n  int cahaya = analogRead(LDR_PIN);\n  Serial.print("PIR: "); Serial.print(gerak);\n  Serial.print(" | LDR: "); Serial.println(cahaya);\n\n  if (gerak == HIGH && cahaya < 400) {\n    digitalWrite(LAMP_PIN, HIGH);\n    digitalWrite(STANDBY_PIN, LOW);\n    tone(BUZZER_PIN, 880, 120);\n  } else {\n    digitalWrite(LAMP_PIN, LOW);\n    digitalWrite(STANDBY_PIN, HIGH);\n  }\n  delay(250);\n}`,
+        mpy: `from machine import Pin, ADC\nimport time\n\npir = Pin(14, Pin.IN)\nldr = ADC(Pin(34)); ldr.atten(ADC.ATTN_11DB)\nlamp = Pin(15, Pin.OUT)\nstandby = Pin(2, Pin.OUT)\n\nwhile True:\n    gerak = pir.value()\n    cahaya = ldr.read()\n    if gerak == 1 and cahaya < 1500:\n        lamp.on(); standby.off()\n        print("Malam + Gerak: Lampu ON")\n    else:\n        lamp.off(); standby.on()\n        print("Hemat Energi / Standby")\n    time.sleep(0.3)`
+      },
+      {
+        num: 16,
+        title: "Sensor Kelembapan Tanah & Pompa Mini: Penyiram Otomatis",
+        file: "lkpd/ptm-16-soil-moisture.html",
+        rec: "wokwi",
+        pins: "Soil: A0 | Relay Pompa: D7 | LED: D13 & D12 | Buzzer: D8",
+        tip: "Di Wokwi gunakan potensiometer pada A0 untuk mensimulasikan sensor kelembapan tanah (nilai tinggi = tanah kering, nilai rendah = tanah basah).",
+        wiring: [
+          "Soil Moisture Sensor: VCC → 5V, GND → GND, AO → Pin A0.",
+          "Relay Pompa Mini → Pin 7, LED Merah (Kering) → Pin 13, LED Hijau (Lembap) → Pin 12, Buzzer → Pin 8."
+        ],
+        lkpd: `def siram_otomatis(persen, jeda_detik):\n    if persen < 35 and jeda_detik >= 10:\n        print("Tanah kering! Pompa ON")\n        digital_write(7, 1)\n        digital_write(13, 1)\n        digital_write(12, 0)\n        tone(8, 700)\n    elif persen < 35 and jeda_detik < 10:\n        print("Cooldown anti-banjir: tunggu")\n        digital_write(7, 0)\n        digital_write(13, 1)\n        digital_write(12, 0)\n    else:\n        print("Tanah lembap: Hemat air")\n        digital_write(7, 0)\n        digital_write(13, 0)\n        digital_write(12, 1)\n\nnilai = read_soil(0)\npersen = int((1023 - nilai) * 100 / 1023)\nsiram_otomatis(persen, 12)`,
+        cpp: `const int SOIL_PIN = A0;\nconst int PUMP_PIN = 7;\nconst int LED_DRY = 13;\nconst int LED_WET = 12;\nconst int BUZZER_PIN = 8;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(PUMP_PIN, OUTPUT);\n  pinMode(LED_DRY, OUTPUT);\n  pinMode(LED_WET, OUTPUT);\n  pinMode(BUZZER_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int adc = analogRead(SOIL_PIN);\n  int persen = map(adc, 1023, 0, 0, 100);\n  Serial.print("ADC: "); Serial.print(adc);\n  Serial.print(" | Kelembapan: "); Serial.print(persen); Serial.println("%");\n\n  if (persen < 35) {\n    digitalWrite(PUMP_PIN, HIGH);\n    digitalWrite(LED_DRY, HIGH);\n    digitalWrite(LED_WET, LOW);\n    tone(BUZZER_PIN, 700, 150);\n  } else {\n    digitalWrite(PUMP_PIN, LOW);\n    digitalWrite(LED_DRY, LOW);\n    digitalWrite(LED_WET, HIGH);\n  }\n  delay(1000);\n}`,
+        mpy: `from machine import Pin, ADC\nimport time\n\nsoil = ADC(Pin(34)); soil.atten(ADC.ATTN_11DB)\npump = Pin(26, Pin.OUT)\nled_dry = Pin(15, Pin.OUT)\nled_wet = Pin(2, Pin.OUT)\n\nwhile True:\n    adc = soil.read()\n    persen = int((4095 - adc) * 100 / 4095)\n    print(f"Kelembapan: {persen}%")\n    if persen < 35:\n        pump.on(); led_dry.on(); led_wet.off()\n    else:\n        pump.off(); led_dry.off(); led_wet.on()\n    time.sleep(1)`
       }
     ];
 
