@@ -843,13 +843,13 @@
             </svg>
             Unduh Silabus (PDF / HTML / CSV)
           </button>
-          <a href="#lkpd" class="btn btn-outline">Jelajahi 14 Pertemuan</a>
+          <a href="#lkpd" class="btn btn-outline">Jelajahi 15 Pertemuan</a>
           <a href="jembatan-simulator.html" class="btn btn-outline">Jembatan Tinkercad &amp; Wokwi</a>
         </div>
         <div class="hero-stats" aria-label="Ringkasan program">
           <div class="hero-stat"><strong>40 Siswa</strong><span>Anggota aktif</span></div>
           <div class="hero-stat"><strong>9 Kelompok</strong><span>5×4 &amp; 4×5 siswa</span></div>
-          <div class="hero-stat"><strong>14 Pertemuan</strong><span>12 inti + 2 pengayaan</span></div>
+          <div class="hero-stat"><strong>15 Pertemuan</strong><span>12 inti + 3 pengayaan</span></div>
           <div class="hero-stat"><strong>3 Level</strong><span>+ Piagam otomatis</span></div>
         </div>
       </div>
@@ -934,12 +934,12 @@
 
       <div class="toolbar-row">
         <div class="filters" role="tablist" aria-label="Filter kategori pertemuan" style="margin-bottom:0;">
-          <button class="chip active" data-filter="all" type="button">Semua (14)</button>
-          <button class="chip" data-filter="ready" type="button">Tersedia (14)</button>
+          <button class="chip active" data-filter="all" type="button">Semua (15)</button>
+          <button class="chip" data-filter="ready" type="button">Tersedia (15)</button>
           <button class="chip" data-filter="dasar" type="button">Dasar (1–5)</button>
           <button class="chip" data-filter="sensor" type="button">Sensor (6–10)</button>
           <button class="chip" data-filter="proyek" type="button">Proyek (11–12)</button>
-          <button class="chip" data-filter="pengayaan" type="button">Pengayaan (13–14)</button>
+          <button class="chip" data-filter="pengayaan" type="button">Pengayaan (13–15)</button>
         </div>
         <div class="search-box">
           <span class="search-icon" aria-hidden="true">&#128269;</span>
@@ -1239,6 +1239,20 @@
           ["Raka", "Betul! Misi kita adalah membaca suhu dan kelembapan secara otomatis, lalu menyalakan kipas dan indikator alarm saat ruangan mulai panas atau lembap."],
           ["Nisa", "Asah logika fungsi dan debug kodenya sampai lolos level Gold, lalu uji di Arduino asli. Semangat terus, inovator muda!"]
         ]
+      },
+      {
+        num: 15, file: "lkpd/ptm-15-pir.html", cat: "pengayaan", catLabel: "Pengayaan",
+        title: "Sensor Gerak PIR (HC-SR501) & LDR: Lampu Koridor Otomatis",
+        circuit: "PIR HC-SR501 + LDR + Lampu LED + Buzzer",
+        beg: "Baca PIR Pin 2 & kontrol lampu koridor otomatis",
+        int: "Debug 5 bug sensor PIR + LDR & percabangan",
+        exp: "Fungsi kendali_koridor(gerak, cahaya) hemat energi",
+        script: [
+          ["Raka", "Halo, anak-anak Ekskul Robotika SMP Negeri 3 Bandung! Keren banget kalian sudah sampai pengayaan pertemuan kelima belas!"],
+          ["Nisa", "Luar biasa! Hari ini kita bakal bikin lampu koridor otomatis hemat energi pakai sensor gerak PIR dan sensor cahaya LDR!"],
+          ["Raka", "Betul! Lampu hanya menyala saat ada gerakan dan ruangan sedang gelap, lalu otomatis mati kalau koridor sepi."],
+          ["Nisa", "Tuntaskan fungsi logika dan debug kodenya sampai level Gold, lalu uji langsung di Arduino asli. Semangat, inovator ramah lingkungan!"]
+        ]
       }
     ];
 
@@ -1255,7 +1269,7 @@
       showToast._tid = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    const READY_MEETINGS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    const READY_MEETINGS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
     let currentFilter = "all";
 
     function renderGrid(filter = currentFilter) {
