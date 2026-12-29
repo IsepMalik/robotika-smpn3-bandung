@@ -843,13 +843,13 @@
             </svg>
             Unduh Silabus (PDF / HTML / CSV)
           </button>
-          <a href="#lkpd" class="btn btn-outline">Jelajahi 16 Pertemuan</a>
+          <a href="#lkpd" class="btn btn-outline">Jelajahi 22 Pertemuan</a>
           <a href="jembatan-simulator.html" class="btn btn-outline">Jembatan Tinkercad &amp; Wokwi</a>
         </div>
         <div class="hero-stats" aria-label="Ringkasan program">
           <div class="hero-stat"><strong>40 Siswa</strong><span>Anggota aktif</span></div>
           <div class="hero-stat"><strong>9 Kelompok</strong><span>5×4 &amp; 4×5 siswa</span></div>
-          <div class="hero-stat"><strong>16 Pertemuan</strong><span>12 inti + 4 pengayaan</span></div>
+          <div class="hero-stat"><strong>22 Pertemuan</strong><span>12 inti + 10 pengayaan</span></div>
           <div class="hero-stat"><strong>3 Level</strong><span>+ Piagam otomatis</span></div>
         </div>
       </div>
@@ -934,12 +934,12 @@
 
       <div class="toolbar-row">
         <div class="filters" role="tablist" aria-label="Filter kategori pertemuan" style="margin-bottom:0;">
-          <button class="chip active" data-filter="all" type="button">Semua (16)</button>
-          <button class="chip" data-filter="ready" type="button">Tersedia (16)</button>
+          <button class="chip active" data-filter="all" type="button">Semua (22)</button>
+          <button class="chip" data-filter="ready" type="button">Tersedia (22)</button>
           <button class="chip" data-filter="dasar" type="button">Dasar (1–5)</button>
           <button class="chip" data-filter="sensor" type="button">Sensor (6–10)</button>
           <button class="chip" data-filter="proyek" type="button">Proyek (11–12)</button>
-          <button class="chip" data-filter="pengayaan" type="button">Pengayaan (13–16)</button>
+          <button class="chip" data-filter="pengayaan" type="button">Pengayaan (13–22)</button>
         </div>
         <div class="search-box">
           <span class="search-icon" aria-hidden="true">&#128269;</span>
@@ -1267,6 +1267,90 @@
           ["Raka", "Betul! Kita ubah nilai sensor analog menjadi persen kelembapan, lalu pompa hanya menyala saat tanah benar-benar kering biar hemat air."],
           ["Nisa", "Tuntaskan fungsi logika dan fitur anti banjirnya sampai level Gold. Semangat terus, inovator peduli lingkungan!"]
         ]
+      },
+      {
+        num: 17, file: "lkpd/ptm-17-mq2-asap.html", cat: "pengayaan", catLabel: "Pengayaan",
+        title: "Sensor Gas/Asap MQ-2: Detektor Asap Kantin & Ruang Lab",
+        circuit: "MQ-2 + LED Hijau/Kuning/Merah + Buzzer",
+        beg: "Baca sensor MQ-2 & alarm bahaya asap",
+        int: "Debug 4 bug fungsi read_mq2 & percabangan",
+        exp: "Fungsi cek_udara(asap) 3 level (Aman/Waspada/Bahaya)",
+        script: [
+          ["Raka", "Halo, anak-anak Ekskul Robotika SMP Negeri 3 Bandung! Keren banget kalian sudah sampai pengayaan pertemuan ketujuh belas!"],
+          ["Nisa", "Luar biasa! Hari ini kita bakal bikin detektor asap kantin dan ruang lab pakai sensor MQ dua, buzzer, dan tiga lampu indikator!"],
+          ["Raka", "Betul! Kita bagi status udara menjadi aman, waspada, dan bahaya supaya sekolah kita makin siap menjaga keselamatan bersama."],
+          ["Nisa", "Asah logika ambang bertingkat dan debug kodenya sampai level Gold. Gas terus, inovator muda!"]
+        ]
+      },
+      {
+        num: 18, file: "lkpd/ptm-18-keypad-pin.html", cat: "pengayaan", catLabel: "Pengayaan",
+        title: "Keypad 4×4, LCD I2C & Servo: Brankas / Pintu Kelas Pintar",
+        circuit: "Keypad 4×4 + LCD I2C + Servo + Buzzer",
+        beg: "Validasi string PIN 2026 & buka servo 90°",
+        int: "Debug 4 bug servo, LCD & percabangan",
+        exp: "Fungsi cek_pin() + kunci alarm salah 3×",
+        script: [
+          ["Raka", "Halo, anak-anak Ekskul Robotika SMP Negeri 3 Bandung! Selamat datang di pengayaan pertemuan kedelapan belas!"],
+          ["Nisa", "Seru banget! Hari ini kita merancang brankas dan pintu kelas pintar pakai keypad empat kali empat, layar LCD I2C, dan motor servo!"],
+          ["Raka", "Betul! Saat PIN benar, palang servo terbuka, tapi kalau salah tiga kali berturut-turut, alarm bakal berbunyi mengunci akses."],
+          ["Nisa", "Taklukkan tantangan logika string dan penghitung percobaan sampai level Gold. Semangat, programmer hebat!"]
+        ]
+      },
+      {
+        num: 19, file: "lkpd/ptm-19-sensor-hujan.html", cat: "pengayaan", catLabel: "Pengayaan",
+        title: "Sensor Hujan & LDR: Kanopi / Jemuran Sekolah Otomatis",
+        circuit: "Sensor Hujan + LDR + Servo Kanopi + LED",
+        beg: "Tutup kanopi servo 90° saat hujan terdeteksi",
+        int: "Debug 4 bug sensor hujan & servo",
+        exp: "Fungsi atur_kanopi(hujan, cahaya) pakai or",
+        script: [
+          ["Raka", "Halo, anak-anak Ekskul Robotika SMP Negeri 3 Bandung! Hebat banget kalian sudah tembus pengayaan pertemuan kesembilan belas!"],
+          ["Nisa", "Mantap! Hari ini kita bikin kanopi dan jemuran sekolah otomatis pakai sensor hujan, sensor cahaya LDR, dan motor servo!"],
+          ["Raka", "Betul! Begitu rintik air turun atau langit mulai gelap, servo langsung menutup atap otomatis untuk melindungi barang di bawahnya."],
+          ["Nisa", "Kuasai logika gabungan dua sensor dan debug kodenya sampai level Gold. Semangat, inovator ramah iklim!"]
+        ]
+      },
+      {
+        num: 20, file: "lkpd/ptm-20-robot-l298n.html", cat: "pengayaan", catLabel: "Pengayaan",
+        title: "Driver Motor L298N & 2 Motor DC: Dasar Robot Beroda",
+        circuit: "L298N + 2 Motor DC + Baterai 6–9V",
+        beg: "Atur kecepatan PWM roda maju dengan motor_speed()",
+        int: "Debug 3 bug nama fungsi, kutip & kurung",
+        exp: "Fungsi gerak(arah, kec) 4 arah lengkap",
+        script: [
+          ["Raka", "Halo, anak-anak Ekskul Robotika SMP Negeri 3 Bandung! Akhirnya kita masuk pengayaan pertemuan kedua puluh!"],
+          ["Nisa", "Keren abis! Hari ini kita mulai membangun robot beroda sungguhan pakai driver motor L dua sembilan delapan N dan dua motor DC!"],
+          ["Raka", "Betul! Misi kita adalah membuat fungsi maju, mundur, belok kiri, belok kanan, dan mengatur kecepatan putar kedua roda dengan PWM."],
+          ["Nisa", "Kolaborasi bareng tim, cek arah putaran roda dengan teliti, dan loloskan sampai level Gold!"]
+        ]
+      },
+      {
+        num: 21, file: "lkpd/ptm-21-line-follower.html", cat: "pengayaan", catLabel: "Pengayaan",
+        title: "Sensor Infrared (IR): Robot Pengikut Garis Hitam",
+        circuit: "2× Sensor IR + L298N + Lintasan Garis",
+        beg: "Baca 2 sensor IR kiri & kanan (D2 & D3)",
+        int: "Debug 3 bug read_ir & percabangan",
+        exp: "Fungsi ikuti_garis() 4 kombinasi (00/10/01/11)",
+        script: [
+          ["Raka", "Halo, anak-anak Ekskul Robotika SMP Negeri 3 Bandung! Luar biasa, kalian sudah sampai pengayaan pertemuan kedua puluh satu!"],
+          ["Nisa", "Asyik banget! Hari ini robot beroda kita kasih mata memakai dua sensor inframerah supaya bisa mengikuti garis hitam otomatis!"],
+          ["Raka", "Betul! Kuncinya ada di empat kombinasi logika sensor kiri dan kanan agar robot tetap mulus di jalur lurus maupun tikungan tajam."],
+          ["Nisa", "Uji setiap kombinasi di simulasi dulu, debug sampai level Gold, lalu siap-siap balapan di lintasan!"]
+        ]
+      },
+      {
+        num: 22, file: "lkpd/ptm-22-boss-fight.html", cat: "pengayaan", catLabel: "Pengayaan",
+        title: "Boss Fight Debugging Arena: Mini Hackathon Lintas Sensor",
+        circuit: "PIR + DHT11 + LCD I2C + Servo + Buzzer",
+        beg: "Ronde 1: Debug 3 bug PIR + Servo",
+        int: "Ronde 2: Debug 5 bug DHT11 + LCD + Buzzer",
+        exp: "Ronde 3: Fungsi lab_pintar() lintas sensor",
+        script: [
+          ["Raka", "Halo, para jagoan Ekskul Robotika SMP Negeri 3 Bandung! Selamat datang di panggung puncak, pertemuan kedua puluh dua, Boss Fight Debugging Arena!"],
+          ["Nisa", "Ini dia mini hackathon lintas sensor! Tanpa petunjuk pin di awal, kalian ditantang menaklukkan bug gabungan PIR, DHT sebelas, LCD, dan servo!"],
+          ["Raka", "Tetap tenang, baca pesan deteksi typo satu per satu, dan kerja sama bareng kelompok kalian seperti engineer sungguhan."],
+          ["Nisa", "Buktikan semua ilmu dari pertemuan satu sampai dua puluh satu. Gas pol sampai gelar Gold!"]
+        ]
       }
     ];
 
@@ -1283,7 +1367,7 @@
       showToast._tid = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    const READY_MEETINGS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
+    const READY_MEETINGS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]);
     let currentFilter = "all";
 
     function renderGrid(filter = currentFilter) {
